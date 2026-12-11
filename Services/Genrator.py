@@ -38,11 +38,7 @@ class GroqChatService:
                 cls._instance._initialized = False
         return cls._instance
 
-<<<<<<< HEAD
     def __init__(self, model: Optional[str] = None, temperature: float = 0.7):
-=======
-    def __init__(self, model: str = "openai/gpt-oss-20b", temperature: float = 0.7):
->>>>>>> e3a10aaf41f150b691445d75b04e31abb76ad3fa
         if self._initialized:
             return
         model_name = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
