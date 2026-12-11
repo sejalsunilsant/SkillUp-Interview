@@ -10,7 +10,7 @@ try:
     # Actually, during build time, we don't have the API key.
     # So we just check if the import and class instantiation works with a dummy key.
     embeddings = GoogleGenerativeAIEmbeddings(
-        model="models/text-embedding-004", # Updating to a more modern model as hint for 2026
+        model=os.getenv("GEMINI_EMBEDDING_MODEL", "models/gemini-embedding-001"),
         google_api_key="dummy_key"
     )
     print("✅ Embedding class initialized (using dummy key).")

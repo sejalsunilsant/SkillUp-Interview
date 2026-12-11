@@ -38,13 +38,14 @@ class GroqChatService:
                 cls._instance._initialized = False
         return cls._instance
 
-    def __init__(self, model: str = "llama-3.1-8b-instant", temperature: float = 0.7):
+    def __init__(self, model: Optional[str] = None, temperature: float = 0.7):
         if self._initialized:
             return
+        model_name = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
         api_key = os.getenv("groq_Api")
         self.llm = ChatGroq(
             groq_api_key=api_key,
-            model_name=model,
+            model_name=model_name,
             temperature=temperature,
             max_tokens=4096
         )
@@ -142,11 +143,12 @@ class InterviewGenratSession:
         self.groq_service = GroqChatService()
         # Use Cloud-based Gemini Embeddings to save RAM (removes need for local 400MB model)
         from langchain_google_genai import GoogleGenerativeAIEmbeddings
+        embedding_model = os.getenv("GEMINI_EMBEDDING_MODEL", "models/gemini-embedding-001")
         self.embeddings = GoogleGenerativeAIEmbeddings(
-            model="models/text-embedding-004", # Updated for better performance and 2026 compatibility
+            model=embedding_model,
             google_api_key=os.getenv("GEMINI_API_KEY")
         )
-        logger.info("✅ Gemini Cloud Embeddings initialized with text-embedding-004.")
+        logger.info(f"✅ Gemini Cloud Embeddings initialized with {embedding_model}.")
     def _embed_and_chunk(self, text, query):
         if not self.embeddings:
             return text[:3000]
